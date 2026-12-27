@@ -158,3 +158,5 @@ html{scroll-padding:132px 0 24px}
 @media(min-width:721px){.own.dy{grid-template-columns:minmax(0,1fr) auto}.bt th:nth-last-child(2),.bt td.r{padding-left:16px}.ro th:nth-last-child(2){padding-left:0}}
 .cd{border-top:1px solid var(--line);padding:12px 0}.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}.ch>div{min-width:0;overflow-wrap:anywhere}.ch .btn{flex:none}.cd .ed{margin-top:8px}
 .bk1 dt,.bk1 dd{font-weight:700;font-size:17px}
+.tot .no{display:inline-block;width:24px;font-style:normal;font-variant-numeric:tabular-nums}
+.tot .k{color:var(--ys);font-size:17px}.tot .k:has(dd.late){color:var(--late)}
