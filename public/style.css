@@ -36,7 +36,7 @@ a.ev{display:contents;color:inherit;text-decoration:none}
 .ti{font-weight:600;padding-top:9px;display:block;width:100%}.me{font-size:14px;color:var(--sub)}
 .own{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tk .own{grid-template-columns:2fr 3fr}
 input,select,textarea{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}textarea{padding:10px;min-height:96px;resize:vertical}
-.ed{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0 6px}.ed .w{grid-column:1/-1}label{font-size:13px;color:var(--sub);display:block}
+.ed{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0 6px}.ed .w{grid-column:1/-1}label{font-size:14px;color:var(--sub);display:block}
 .grp{margin-top:24px}.grp h3{padding-bottom:8px;display:flex;justify-content:space-between}
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:24px}.tabs button,.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:8px;background:var(--soft);font-weight:600}.tabs .on,.chips .on{background:var(--ink);color:var(--bg)}
@@ -126,5 +126,35 @@ nav a[hidden],nav b[hidden]{display:none!important}nav a{white-space:nowrap}nav 
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(360px,100%);margin-top:16px;padding:4px;background:var(--soft);border-radius:10px}.seg button{min-height:44px;border-radius:8px;text-align:center;font-weight:700;color:var(--sub)}.seg [aria-pressed=true]{background:#003876;color:#fff}
 @media(max-width:720px){.seg{width:100%}}
 /* 글 쓰는 칸: 넓은 화면에서 옆으로 늘어지지 않게 */
-.nf,.af{max-width:640px}.nf label,.af label{font-size:14px}.nf textarea,.af select,.af input{margin-top:6px}
+.nf,.af{max-width:640px}.nf textarea,.af select,.af textarea{margin-top:6px}
 @media(min-width:721px){.nf .btn{justify-self:start;min-width:120px}}
+/* 고칠 수 없는 칸은 칸처럼 보이지 않게 */
+input:disabled,select:disabled,textarea:disabled{border-color:transparent;background:none;-webkit-text-fill-color:currentColor;appearance:none;resize:none}
+@media(max-width:720px){.ov{display:none}}
+#toast button{min-height:44px;margin:-8px -8px -8px 0;padding:0 8px;flex:none}
+.eb{font-size:14px;font-weight:700;color:var(--ys);margin-bottom:4px}.wh{margin-top:6px;font-size:17px;font-weight:600}.my{margin-top:14px;color:var(--ys);font-weight:700}
+section[id]{scroll-margin-top:80px}
+/* 적은 값은 진하게, 안내 글자는 흐리게 */
+input,textarea,select:not(.lv){color:var(--ink)}::placeholder{color:light-dark(#757575,#8f8f8f);opacity:1}
+/* 넓은 화면에서 칸이 늘어지지 않게 */
+.wr{display:grid;gap:16px;max-width:640px}.wr input[data-n]{max-width:200px}#pl,label:has(>#pl){max-width:640px}
+@media(min-width:721px){.ed{max-width:760px}.addev{width:auto}#newm{max-width:320px}}
+/* 누르는 곳은 44px */
+.bk{display:inline-flex;align-items:center;min-height:44px;color:var(--sub)}.nh button{min-height:44px;min-width:44px;text-align:center}.ln{justify-content:center}
+@media(pointer:coarse){.lv{min-height:44px;height:44px}.ti,.nc{min-height:44px}}
+/* 고른 것은 남색, 하는 일은 검정 */
+.tabs .on,.chips .on{background:#003876;color:#fff}
+/* 키보드로 고른 자리 */
+nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}nav a.on:focus-visible{outline-color:#003876}
+html{scroll-padding:132px 0 24px}
+@media(max-width:720px){html{scroll-padding:64px 0 96px}}
+@media(max-width:900px){.mon{font-size:11px;letter-spacing:-.03em}}
+@media(max-width:380px){.tabs button{padding:0 9px}}
+@media(max-height:500px){.grp h3{position:static}}
+#app h2:has(+.hs){margin-top:24px}.sub{text-wrap:pretty}
+.gw{min-height:44px;resize:none;field-sizing:content}.fq{margin-bottom:12px}#fqn:empty{display:none}#fqn{margin-top:6px}.t[hidden],.grp[hidden]{display:none}
+.ed.nu .nw{order:9}.tk.op{scroll-margin-top:80px}
+.mo{display:none}@media(max-width:720px){.mo{display:block;width:100%}.mb:not(.op){display:none}.mb{margin-top:12px}.fq{margin-bottom:8px}}
+@media(min-width:721px){.own.dy{grid-template-columns:minmax(0,1fr) auto}.bt th:nth-last-child(2),.bt td.r{padding-left:16px}.ro th:nth-last-child(2){padding-left:0}}
+.cd{border-top:1px solid var(--line);padding:12px 0}.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}.ch>div{min-width:0;overflow-wrap:anywhere}.ch .btn{flex:none}.cd .ed{margin-top:8px}
+.bk1 dt,.bk1 dd{font-weight:700;font-size:17px}
