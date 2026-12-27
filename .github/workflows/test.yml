@@ -1,0 +1,29 @@
+name: 자동 시험
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: 자동 시험
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 먼저 이야기해야 하는 파일을 고쳤는지 확인
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          f=$(git diff --name-only "$BASE"...HEAD -- public/core.js vercel.json .github)
+          if [ -n "$f" ]; then echo "::error::저장, 로그인, 권한, 배포 설정은 운영총괄에게 먼저 이야기해 주세요: $f"; exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

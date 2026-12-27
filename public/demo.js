@@ -1,0 +1,30 @@
+'use strict';
+// 시험 화면: 실제 주소가 아니면 진짜 자료 대신 아래 가짜 자료를 쓴다. 저장도 이 창 안에서만 된다.
+// 보는 사람 바꾸기: 주소 뒤에 ?as=edit(운영진) ?as=admin(관리자) ?as=view(보기만) ?as=guest(게스트)
+if(location.hostname!=='alumni-ops-2027.vercel.app'){
+const as=new URLSearchParams(location.search).get('as'),role=['admin','edit','view','guest'].includes(as)?as:'admin';
+const me={id:1,name:'홍길동',role,fin:role==='admin',fix:role==='admin'||role==='edit'},key='d'.repeat(48);
+try{for(const k of['ops27-key','ops27-guest'])localStorage.removeItem(k);localStorage.setItem(role==='guest'?'ops27-guest':'ops27-key',key)}catch{}
+const D=new Map(),L=[];let ver=1;const at=()=>new Date().toISOString();
+const put=(id,val,del=false)=>D.set(id,{id,val,del,ver:++ver});
+[['회장단','가나다','라마바'],['부회장','사아자',''],['감사','차카타',''],['사무총장','라마바','김철수'],['운영국','홍길동','김영희'],['재무국','김철수','이영수'],['동문교류국','박민수',''],['디지털소통국','최지우',''],['사회자','라마바',''],['기수별 사무국장','','']].forEach(([n,a,b],o)=>put('team:'+(o===9?7:o<7?o:o+1),{n,a,b,o}));
+put('inc:c',{n:'이월금 (시험 숫자)',p:10000000,r:10000000,c:1,m:'',o:1});put('inc:f',{n:'회비 (시험 숫자)',p:5000000,r:1000000,m:'',o:2});
+const DIR='기획·예산·계약=demo|초대장·제작물=demo|사진·영상=demo|정산·결과=demo';
+[['newyear','신년총회','2027-01-14','시험 장소 1',1],['ot','신입생 OT','2027-02-20','시험 장소 2',1],['welcome','입회식','2027-03-23','시험 장소 3',1],['sports','체육대회','2027-05-22','시험 장소 4',0],['golf','골프대회','2027-06-10','장소 미정',1],['forum','조찬포럼','2027-07-14','장소 미정',1],['hike','산행대회','2027-10-16','시험 장소 5',0],['yearend','송년회','2027-11-25','장소 미정',1],['handover','인수인계','2027-12-09','',0],['common','1년 내내 하는 일','2027-12-31','',0]].forEach(([id,name,date,place,fix],o)=>{const e='ev:'+id;
+put(e,{name,date,place,fix,common:id==='common'?1:0,host:'총동문회',people:70,came:0,total:3000000,good:'',memo:'',links:'',past:'',dir:DIR,o});
+[['장소 예약 확인','운영국',30,'긴급'],['초대장 보내기','운영국',14,'중요'],['참석 인원 정리','사무총장',7,''],['정산표 만들기','재무국',-7,'']].forEach(([t,team,d,lv],i)=>put(`${e}:tasks:t${i}`,{t,team,d:id==='common'?`2027-0${i+3}-15`:d,m:'시험용 설명입니다.',a:'',b:'',ok:'',lv,s:1,x:0,o:i+1}));
+put(e+':day:d1',{h:'18:00',t:'손님 맞이',team:'담당',a:'김영희',ok:0,o:1});put(e+':bud:b1',{n:'식사',p:2000000,r:0,m:'',o:1});put(e+':bud:b2',{n:'인쇄물',p:1000000,r:0,m:'',o:2});put(e+':spon:s1',{g:'10기',n:'시험 찬조',t:'현금',r:100000,ok:0,o:1})});
+put('ev:newyear:note:n1',{k:'t0',c:'기획·예산·계약',t:'시험 기록입니다. 장소에 전화해 확인했습니다.',by:'김영희',at:'2026-12-27T03:00:00Z',x:0,o:1});
+put('ev:common:ask:a1',{t:'마감 날짜 글자가 더 컸으면 좋겠습니다',w:'할 일',by:'김영희',at:'2026-12-27T03:00:00Z',st:'',re:'',x:0,o:1});
+const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^ev:(common|handover)(:|$)|:(bud|spon|note|ask):/.test(x.id);
+window.DEMO=async(f,b)=>{await new Promise(r=>setTimeout(r,60));if(b.t&&b.t!==key)err('auth');
+if(f==='ops_open'){const s=b.since||0,rows=[...D.values()].filter(x=>x.ver>s&&(s||!x.del)&&(role!=='guest'||guest(x))).map(({id,val,del})=>({id,val:{...val},del}));return{me:{...me},ver,rows,people:role==='guest'||role==='view'||s?undefined:{'홍길동':'01000000000','김영희':'01000000000'}}}
+if(f==='ops_save'){if(role==='view'||role==='guest')err('role');for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask):/.test(p.id);
+if(!me.fin&&/^inc:|:bud:/.test(p.id))err('role');if(own){if(p.del)continue;delete s.by;delete s.at;if(!o)Object.assign(s,{by:me.name,at:at()});else if(role!=='admin'&&o.val.by!==me.name&&!(/:ask:/.test(p.id)&&me.fix&&Object.keys(s).every(k=>k==='st'||k==='re')))err('role')}
+L.unshift({at:at(),who:me.name,item:p.id,old:o?.val||null,new:s,del:p.del??null,t:s.t||o?.val.t,n:s.n||o?.val.n});put(p.id,{...o?.val,...s},p.del??o?.del??false)}return{ok:true}}
+if(f==='ops_log')return L.slice(0,60);
+if(f==='ops_members')return[{id:1,name:'홍길동',role,link:true,seen:at()},{id:2,name:'김영희',role:'edit',link:true,seen:null}];
+if(f==='ops_member')return{key};
+err('bad')};
+addEventListener('DOMContentLoaded',()=>{const x=document.createElement('p');x.textContent='시험 화면입니다. 가짜 자료이고, 새로고침하면 처음으로 돌아갑니다.';x.style.cssText='margin:0;padding:6px 16px;background:#ffd34d;color:#111;font-size:13px;font-weight:600;text-align:center';document.body.prepend(x)});
+}
