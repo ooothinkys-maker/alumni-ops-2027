@@ -1,9 +1,9 @@
 'use strict';
 // 시험 화면: 실제 주소가 아니면 진짜 자료 대신 아래 가짜 자료를 쓴다. 저장도 이 창 안에서만 된다.
-// 보는 사람 바꾸기: 주소 뒤에 ?as=edit(운영진) ?as=admin(관리자) ?as=view(보기만) ?as=guest(게스트)
+// 보는 사람 바꾸기: 주소 뒤에 ?as=edit(운영진) ?as=admin(관리자) ?as=view(보기만) ?as=guest(게스트) ?as=cond(경조사 담당)
 if(location.hostname!=='alumni-ops-2027.vercel.app'){
-const as=new URLSearchParams(location.search).get('as'),role=['admin','edit','view','guest'].includes(as)?as:'admin';
-const me={id:1,name:'홍길동',role,fin:role==='admin',fix:role==='admin'||role==='edit'},key='d'.repeat(48);
+const as=new URLSearchParams(location.search).get('as'),role=as==='cond'?'edit':['admin','edit','view','guest'].includes(as)?as:'admin';
+const me={id:1,name:'홍길동',role,fin:role==='admin',fix:role==='admin'||role==='edit',cond:role==='admin'||as==='cond'},key='d'.repeat(48);
 try{for(const k of['ops27-key','ops27-guest'])localStorage.removeItem(k);localStorage.setItem(role==='guest'?'ops27-guest':'ops27-key',key)}catch{}
 const D=new Map(),L=[];let ver=1;const at=()=>new Date().toISOString();
 const put=(id,val,del=false)=>D.set(id,{id,val,del,ver:++ver});
@@ -14,14 +14,18 @@ const DIR='기획·예산·계약=demo|초대장·제작물=demo|사진·영상=
 put(e,{name,date,place,fix,common:id==='common'?1:0,host:'총동문회',people:70,came:0,total:3000000,good:'',memo:'',links:'',past:'',dir:DIR,o});
 [['장소 예약 확인','운영국',30,'긴급'],['초대장 보내기','운영국',14,'중요'],['참석 인원 정리','사무총장',7,''],['정산표 만들기','재무국',-7,'']].forEach(([t,team,d,lv],i)=>put(`${e}:tasks:t${i}`,{t,team,d:id==='common'?`2027-0${i+3}-15`:d,m:'시험용 설명입니다.',a:'',b:'',ok:'',lv,s:1,x:0,o:i+1}));
 put(e+':day:d1',{h:'18:00',t:'손님 맞이',team:'담당',a:'김영희',ok:0,o:1});put(e+':bud:b1',{n:'식사',p:2000000,r:0,m:'',o:1});put(e+':bud:b2',{n:'인쇄물',p:1000000,r:0,m:'',o:2});put(e+':spon:s1',{g:'10기',n:'시험 찬조',t:'현금',r:100000,ok:0,o:1})});
+put('ev:common:bud:b1',{n:'경조금',p:2000000,r:0,m:'',o:1});put('ev:common:bud:b2',{n:'화환',p:1000000,r:0,m:'',o:2});
+put('ev:common:cond:c1',{d:'2027-02-03',k:'부고',g:'10기',n:'가나다',t:'모친상',c1:200000,c2:100000,ok:1,x:0,o:1});
 put('ev:newyear:note:n1',{k:'t0',c:'기획·예산·계약',t:'시험 기록입니다. 장소에 전화해 확인했습니다.',by:'김영희',at:'2026-12-27T03:00:00Z',x:0,o:1});
 put('ev:common:ask:a1',{t:'마감 날짜 글자가 더 컸으면 좋겠습니다',w:'할 일',by:'김영희',at:'2026-12-27T03:00:00Z',st:'',re:'',x:0,o:1});
-const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^ev:(common|handover)(:|$)|:(bud|spon|note|ask):/.test(x.id);
+const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^ev:(common|handover)(:|$)|:(bud|spon|note|ask|cond):/.test(x.id);
 window.DEMO=async(f,b)=>{await new Promise(r=>setTimeout(r,60));if(b.t&&b.t!==key)err('auth');
 if(f==='ops_open'){const s=b.since||0,rows=[...D.values()].filter(x=>x.ver>s&&(s||!x.del)&&(role!=='guest'||guest(x))).map(({id,val,del})=>({id,val:{...val},del}));return{me:{...me},ver,rows,people:role==='guest'||role==='view'||s?undefined:{'홍길동':'01000000000','김영희':'01000000000'}}}
-if(f==='ops_save'){if(role==='view'||role==='guest')err('role');for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask):/.test(p.id);
-if(!me.fin&&/^inc:|:bud:/.test(p.id))err('role');if(own){if(p.del)continue;delete s.by;delete s.at;if(!o)Object.assign(s,{by:me.name,at:at()});else if(role!=='admin'&&o.val.by!==me.name&&!(/:ask:/.test(p.id)&&me.fix&&Object.keys(s).every(k=>k==='st'||k==='re')))err('role')}
-L.unshift({at:at(),who:me.name,item:p.id,old:o?.val||null,new:s,del:p.del??null,t:s.t||o?.val.t,n:s.n||o?.val.n});put(p.id,{...o?.val,...s},p.del??o?.del??false)}return{ok:true}}
+if(f==='ops_save'){if(role==='view'||role==='guest')err('role');const clash=[];for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask):/.test(p.id);
+if(!me.fin&&/^inc:|:bud:/.test(p.id))err('role');if(/:cond:/.test(p.id)){if(p.del)continue;if(!me.cond)err('role')}
+if(o&&p.del==null){if(o.del)clash.push({id:p.id,gone:true});else for(const k in p.was||{})if((o.val[k]??null)!==p.was[k]&&o.val[k]!==s[k])clash.push({id:p.id,k,old:o.val[k],who:o.who||me.name})}if(own){if(p.del)continue;delete s.by;delete s.at;if(!o)Object.assign(s,{by:me.name,at:at()});else if(role!=='admin'&&o.val.by!==me.name&&!(/:ask:/.test(p.id)&&me.fix&&Object.keys(s).every(k=>k==='st'||k==='re')))err('role')}
+L.unshift({at:at(),who:me.name,item:p.id,old:o?.val||null,new:s,del:p.del??null,t:s.t||o?.val.t,n:s.n||o?.val.n});put(p.id,{...o?.val,...s},p.del??o?.del??false)}return{ok:true,clash}}
+if(f==='_other'){const o=D.get(b.id);D.set(b.id,{...o,val:{...o.val,...b.set},del:!!b.del,ver:++ver,who:'김영희'});return}/* 시험용: 다른 분이 고친 것처럼 */
 if(f==='ops_log')return L.slice(0,60);
 if(f==='ops_members')return[{id:1,name:'홍길동',role,link:true,seen:at()},{id:2,name:'김영희',role:'edit',link:true,seen:null}];
 if(f==='ops_member')return{key};
