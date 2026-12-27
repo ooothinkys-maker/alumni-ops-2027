@@ -160,3 +160,6 @@ html{scroll-padding:132px 0 24px}
 .bk1 dt,.bk1 dd{font-weight:700;font-size:17px}
 .tot .no{display:inline-block;width:24px;font-style:normal;font-variant-numeric:tabular-nums}
 .tot .k{color:var(--ys);font-size:17px}.tot .k:has(dd.late){color:var(--late)}
+/* 아이폰은 기본 모양의 고르는 칸에서 min-height를 따르지 않아 직접 그린다 */
+select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
+.af .gw{padding:9px 10px}
