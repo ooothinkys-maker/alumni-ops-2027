@@ -30,11 +30,11 @@ const gate=m=>`<h1>2027 총동문회 운영</h1><p style="margin-top:12px">${m}<
 function leave(){me=null;TEL={};tok='';queue=[];sending=[];try{localStorage.removeItem(gk?GK:TK)}catch{}$('nav').hidden=true;app.innerHTML=gate('이 링크는 막혔거나 새 링크로 바뀌었습니다. 운영국장에게 새 링크를 받아 주세요.')}
 const showText=(h,t)=>{$('#dlg h2').textContent=h;$('#dlgt').value=t;$('#dlg').showModal()};
 const when=s=>{const d=new Date(s);return(d.getMonth()+1)+'월 '+d.getDate()+'일 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-const FN={ok:'완료',lv:'중요도',a:'담당',b:'함께',d:'마감',x:'',t:'내용',m:'설명',team:'부서',n:'항목',p:'예상 금액',r:'실제 금액',h:'시간',g:'기수',date:'날짜',fix:'날짜 상태',place:'장소',people:'예상 인원',came:'참석 인원',total:'쓰기로 한 돈',give:'15기에 넘겨줄 돈',memo:'메모',good:'잘된 점, 고칠 점',links:'폴더 주소',st:'상태',re:'답'};
+const FN={ok:'완료',lv:'중요도',a:'담당',b:'함께',d:'마감',x:'',t:'내용',m:'설명',team:'부서',n:'항목',p:'예상 금액',r:'실제로 쓴 돈이나 들어온 돈',h:'시간',g:'기수',date:'날짜',fix:'날짜 상태',place:'장소',people:'예상 인원',came:'참석 인원',total:'쓰기로 한 돈',give:'15기에 넘겨줄 돈',memo:'메모',good:'잘된 점, 고칠 점',links:'폴더 주소',st:'상태',re:'답'};
 for(const n of GN)for(const[k,l]of GC)FN['g'+n+k]=n+'기 '+l;
 const logRow=l=>{const a=l.item.split(':'),w=a[2]==='ask'?'고쳐 주세요':a[0]==='ev'?meta(a[1])?.name:a[0]==='inc'?'들어올 돈':'운영진',n=a.length>3||a[0]!=='ev'?l.t||l.n:'',v=x=>x===''||x==null||x===0?'비움':typeof x==='number'?x.toLocaleString():/^\d{4}-/.test(x)?fmt(x):x.length>60?x.slice(0,60)+'…':x;
 let c=l.del===true?'삭제':l.del===false?(l.old?'되살림':'추가'):Object.keys(l.new||{}).filter(k=>FN[k]).map(k=>k==='ok'?(l.new.ok?'완료 표시':'완료 취소'):k==='d'?'마감 바꿈':k==='fix'?(l.new.fix?'날짜 정해짐':'날짜 바뀔 수 있음'):`${FN[k]}: ${v(l.old?.[k])} → ${v(l.new[k])}`).join(', ');
-if(a[2]==='note')c='진행 기록 '+(l.del===false?'남김':l.new?.x?'삭제':'고침');if(a[2]==='ask'&&(l.del===false||l.new?.x))c=l.new?.x?'삭제':'요청 남김';return`<div class="lg"><span class="sub">${when(l.at)} ${esc(l.who)}</span><div>${esc([w,a[2]==='note'?String(n).slice(0,40):n].filter(Boolean).join(' · '))}</div><div class="me">${esc(c)}</div></div>`};
+if(a[2]==='note')c='진행 기록 '+(l.del===false?'남김':l.new?.x?'삭제':'고침');if(a[2]==='ask'&&(l.del===false||l.new?.x))c=l.new?.x?'삭제':'요청 남김';return`<div class="lg"><span class="sub">${when(l.at)} ${esc(l.who)}</span><div>${esc([w,a[2]==='note'?String(n).slice(0,40):n].filter(Boolean).join(' · '))}</div><div class="me">${esc(c)}</div>${l.del===true&&!R.has(l.item)&&!VIEW()&&(me.fin||!/^inc:|:bud:/.test(l.item))?`<button class="btn" style="margin-top:6px" data-a="rest" data-p="${esc(l.item)}">되살리기</button>`:''}</div>`};
 function start(){$('nav').hidden=false;app.innerHTML='<p class="sub">불러오는 중</p>';ver=0;me=null;pull(1)}
 /* ?app: 홈 화면에 앱으로 넣기. 모두 같은 주소를 열어 자기 링크만 붙여 넣는다.
 아이폰은 홈 화면 앱과 사파리의 기억이 따로라 주소에 개인 링크를 남겨 둔 채 추가하고, 갤럭시는 manifest.json으로 설치한다 (아이폰에 manifest를 주면 시작 주소에서 링크가 빠진다) */
@@ -62,6 +62,7 @@ if(u){setup=u[1];$('nav').hidden=true;app.innerHTML=gate('관리자로 처음 �
 try{tok=localStorage.getItem(TK)||'';gk=!tok;tok||=localStorage.getItem(GK)||''}catch{}
 if(APPQ()&&!ALONE)return appPage();/* 기억된 링크가 다른 분 것일 수 있어 늘 자기 링크를 붙여 넣게 한다 */
 if(tok)start();else{$('nav').hidden=true;app.innerHTML=gate('운영진 전용 화면입니다. 운영국장에게 받은 개인 링크로 들어와 주세요.')+'<label style="display:block;margin-top:20px">링크를 여기에 붙여 넣어도 됩니다<input id="pl" autocomplete="off" autocapitalize="off"></label><button class="btn k" style="margin-top:10px" data-a="paste">들어가기</button>'}}
-addEventListener('hashchange',()=>{if(/^#(k|g|setup)=/.test(location.hash))return boot();open=null;ned='';inf=false;if(location.hash!=='#team')LOG=null;draw(1)});
+history.scrollRestoration='manual';
+addEventListener('hashchange',e=>{if(/^#(k|g|setup)=/.test(location.hash))return boot();const was=new URL(e.oldURL).hash.slice(1)||'year',now=location.hash.slice(1)||'year';spot[was]=scrollY;just='';if($('#dlg').open)$('#dlg').close();dropNew(open);if(meta(now))tab=toBud?'bud':'tasks';toBud=false;open=null;ned='';inf=false;if(location.hash!=='#team')LOG=null;draw(1);if(meta(was)&&spot[now])scrollTo(0,spot[now])});
 setInterval(pull,8000);addEventListener('focusout',()=>setTimeout(pull,300));document.addEventListener('visibilitychange',()=>pull());addEventListener('beforeunload',e=>{if(queue.length||sending.length)e.preventDefault()});
 boot();
