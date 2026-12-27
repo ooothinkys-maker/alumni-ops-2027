@@ -1,6 +1,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--soft:light-dark(#f4f4f4,#1c1c1c);--line:light-dark(#e2e2e2,#333);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#5c5c5c,#adadad);--bar:light-dark(#cfcfcf,#4a4a4a);--late:light-dark(#b42318,#ff8a7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* 아이폰이 넓은 화면에서 글자를 멋대로 키우는 것 막기 */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
@@ -124,3 +125,6 @@ nav a[hidden],nav b[hidden]{display:none!important}nav a{white-space:nowrap}nav 
 /* 전체 할 일 / 내 일만 */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(360px,100%);margin-top:16px;padding:4px;background:var(--soft);border-radius:10px}.seg button{min-height:44px;border-radius:8px;text-align:center;font-weight:700;color:var(--sub)}.seg [aria-pressed=true]{background:#003876;color:#fff}
 @media(max-width:720px){.seg{width:100%}}
+/* 글 쓰는 칸: 넓은 화면에서 옆으로 늘어지지 않게 */
+.nf,.af{max-width:640px}.nf label,.af label{font-size:14px}.nf textarea,.af select,.af input{margin-top:6px}
+@media(min-width:721px){.nf .btn{justify-self:start;min-width:120px}}
