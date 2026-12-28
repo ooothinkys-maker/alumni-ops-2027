@@ -20,16 +20,19 @@ put('ev:common:cond:c1',{d:'2027-02-03',k:'부고',g:'10기',n:'가나다',t:'�
 put('ev:newyear:note:n1',{k:'t0',c:'기획·예산·계약',t:'시험 기록입니다. 장소에 전화해 확인했습니다.',by:'김영희',at:'2026-12-27T03:00:00Z',x:0,o:1});
 [['14','시험하나',1],['14','시험두리',''],['3','시험세찬','']].forEach(([g,n,ok],o)=>{put('ev:newyear:att:p'+o,{g,n,ok,x:0,o});put('ev:common:fee:p'+o,{g,n,ok,x:0,o})});
 put('ev:common:ask:a1',{t:'마감 날짜 글자가 더 컸으면 좋겠습니다',w:'할 일',by:'김영희',at:'2026-12-27T03:00:00Z',st:'',re:'',x:0,o:1});
-const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^team:pr_|^ev:(common|handover|own_\w+)(:|$)|:(bud|spon|note|ask|cond|att|fee|doc):/.test(x.id);
+put('ev:common:msg:m1',{t:'참석 여부를 이번 주까지 알려 주세요',by:'김영희',at:new Date(Date.now()-36e5).toISOString(),x:0,o:1});
+const ago=h=>new Date(Date.now()-h*36e5).toISOString(),NW0=[[2,'김영희','newyear','note','add',1,'ev:newyear:note:n1','장소에 전화해 확인했습니다.','t'],[3,'김철수','common','fee','add',12,'ev:common:fee:p1','시험두리','n'],[30,'박민수','newyear','att','add',3,'ev:newyear:att:p2','시험세찬','n'],[40,'홍길동','sports','tasks','ok',2,'ev:sports:tasks:t1','초대장 보내기','ok'],[50,'최지우','golf','ev','fix',1,'ev:golf','','place'],[60,'라마바','common','ask','add',1,'ev:common:ask:a1','마감 날짜 글자가 더 컸으면 좋겠습니다','t'],[70,'김철수','newyear','bud','fix',1,'ev:newyear:bud:b1','식사','p']].map(([h,who,e,k,act,n,item,t,ks])=>({at:ago(h),who,e,k,act,n,item,t,ks}));
+const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^team:pr_|^ev:(common|handover|own_\w+)(:|$)|:(bud|spon|note|ask|cond|att|fee|doc|msg):/.test(x.id);
 window.DEMO=async(f,b)=>{await new Promise(r=>setTimeout(r,60));if(b.t&&b.t!==key)err('auth');const gu=role==='guest'||role==='share';
 if(f==='ops_open'){const s=b.since||0,rows=[...D.values()].filter(x=>x.ver>s&&(s||!x.del)&&(!gu||guest(x)&&(role==='guest'||!/^ev:.*:/.test(x.id)))).map(({id,val,del})=>({id,val:gu&&/^team:/.test(id)?Object.fromEntries(Object.entries(val).filter(([k])=>/^[nabo]$/.test(k)||role==='share'&&/^g\d+[cvsofx]t?$/.test(k))):role==='share'?{...Object.fromEntries(Object.entries(val).filter(([k])=>['name','date','fix','time','place','host','common','o'].includes(k))),pre:30}:{...val},del}));return{me:{...me},ver,rows,people:role==='guest'||role==='view'||s?undefined:{'홍길동':'01000000000','김영희':'01000000000'}}}
-if(f==='ops_save'){if(role==='view'||gu)err('role');const clash=[];for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask):/.test(p.id);
+if(f==='ops_save'){if(role==='view'||gu)err('role');const clash=[];for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask|msg):/.test(p.id);
 if(!me.fin&&/^inc:|:bud:/.test(p.id)&&!(me.cond&&o&&p.del==null&&Object.keys(s).join()==='rc'))err('role');if(/:cond:/.test(p.id)){if(p.del)continue;if(!me.cond)err('role')}
 if(/:(att|fee|doc):/.test(p.id)){if(p.del)continue;if(/:(fee|doc):/.test(p.id)&&!me.fin&&!me.cond)err('role')}
 if(o&&p.del==null){if(o.del)clash.push({id:p.id,gone:true});else for(const k in p.was||{})if((o.val[k]??null)!==p.was[k]&&o.val[k]!==s[k])clash.push({id:p.id,k,old:o.val[k],who:o.who||me.name})}if(own){if(p.del)continue;delete s.by;delete s.at;if(!o)Object.assign(s,{by:me.name,at:at()});else if(role!=='admin'&&o.val.by!==me.name&&!(/:ask:/.test(p.id)&&me.fix&&Object.keys(s).every(k=>k==='st'||k==='re')))err('role')}
 L.unshift({at:at(),who:me.name,item:p.id,old:o?.val||null,new:s,del:p.del??null,t:s.t||o?.val.t,n:s.n||o?.val.n});put(p.id,{...o?.val,...s},p.del??o?.del??false)}return{ok:true,clash}}
 if(f==='_other'){const o=D.get(b.id);D.set(b.id,{...o,val:{...o.val,...b.set},del:!!b.del,ver:++ver,who:'김영희'});return}/* 시험용: 다른 분이 고친 것처럼 */
 if(f==='ops_log')return L.slice(0,60);
+if(f==='ops_news'){if(gu)err('role');return[...L.filter(l=>!/:msg:/.test(l.item)).map(l=>{const a=l.item.split(':');return{at:l.at,who:l.who,e:a[1],k:a[2]||a[0],act:l.del?'del':l.del===false?'add':'ok'in l.new?(l.new.ok?'ok':'off'):'fix',n:1,item:l.item,t:l.t||l.n||'',ks:Object.keys(l.new).join()}}).filter(l=>l.act!=='off'),...NW0]}
 if(f==='ops_members')return[{id:1,name:'홍길동',role,link:true,seen:at()},{id:2,name:'김영희',role:'edit',link:true,seen:null}];
 if(f==='ops_member')return{key};
 err('bad')};
