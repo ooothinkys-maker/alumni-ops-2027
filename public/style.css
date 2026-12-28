@@ -163,10 +163,6 @@ html{scroll-padding:132px 0 24px}
 /* 아이폰은 기본 모양의 고르는 칸에서 min-height를 따르지 않아 직접 그린다 */
 select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
 .af .gw{padding:9px 10px}
-/* 기수별 운영진: 이름 아래 연락처와 메일. 셋 다 비어 있으면 이름 칸만 보인다 */
-.gt .c{margin-top:6px}.gt td.g:not(:has(input:not(:placeholder-shown))) .c{display:none}.gt td:first-child{padding-top:20px}
-@media(min-width:721px){.gt th:nth-last-child(2){padding-left:0}}
-@media(max-width:720px){.gt td:first-child{padding-top:0}.gt td.g:has(input:not(:placeholder-shown)){grid-column:1/-1;display:grid;grid-template-columns:156px minmax(0,1fr);gap:6px}.gt td.g:has(input:not(:placeholder-shown))::before,.gt td.g input:first-of-type{grid-column:1/-1}.gt .c{margin-top:0}}
 .evp{display:block}.info .w{grid-column:1/-1}
 /* 기수 운영진 공유 화면 */
 .shs{margin-top:28px}.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:20px 0}.shs .sh:last-child{border-bottom:1px solid var(--line)}
@@ -174,3 +170,8 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 .shp b{font-size:17px}.shg>b{color:var(--ys)}.shg span span{display:inline-block;margin-right:16px}
 @media(max-width:720px){.sh{grid-template-columns:minmax(0,1fr)}.shd{display:flex;align-items:baseline;gap:10px}.dr.shg{grid-template-columns:52px minmax(0,1fr)}.shg span span{display:block;margin:0}}
 .sub a[href="#team"]{color:var(--ys);font-weight:700}
+/* 기수별 운영진: 이름 아래 연락처와 메일. 셋 다 비어 있으면 이름 칸만 보인다. 넓은 화면은 표(제목 줄이 메뉴 바로 아래 따라옴), 900 아래는 기수별 묶음 */
+.gt .c{margin-top:6px}.gt td.g:not(:has(input:not(:placeholder-shown))) .c{display:none}
+@media(min-width:900px){.gt th:first-child{width:56px}.gt thead th,.gt thead th:nth-last-child(2){position:sticky;top:64px;z-index:2;padding:12px 7px;background:light-dark(#dce7f4,#17324f);font-size:16px;font-weight:800;color:var(--ys)}.gt th:first-child{border-radius:8px 0 0 8px}.gt th:last-child{border-radius:0 8px 8px 0}.gt td{padding-right:6px}.gt td:first-child{padding:20px 0 0 7px}.gt input{padding:0 6px;letter-spacing:-.03em}}
+@media(max-width:899px){.gt thead{display:none}.gt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;border-top:1px solid var(--line);padding:14px 0}.gt td{border:0;padding:0}.gt td:first-child{grid-column:1/-1}.gt td:first-child b{font-size:18px}.gt td.g::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--ys);margin-bottom:2px}}
+@media(max-width:720px){.gt tr{grid-template-columns:1fr 1fr}.gt td.g:has(input:not(:placeholder-shown)){grid-column:1/-1;display:grid;grid-template-columns:156px minmax(0,1fr);gap:6px}.gt td.g:has(input:not(:placeholder-shown))::before,.gt td.g input:first-of-type{grid-column:1/-1}.gt .c{margin-top:0}}
