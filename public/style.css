@@ -203,3 +203,10 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 .nl{margin:16px 0 0;border-bottom:1px solid var(--line)}.nl+.sub{margin-top:12px}.ni{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.ni>div:first-child{min-width:0;overflow-wrap:anywhere}.ni p{margin-top:2px;font-size:14px;color:var(--sub)}.ni.done b{text-decoration:line-through;color:var(--sub)}
 .nb2{display:flex;gap:6px;flex:none}.nb2 .btn{padding:0 12px}.nb2 .btn.k{background:light-dark(#003876,#9cc3f5)}.nf2{margin-top:16px;flex-wrap:nowrap}.nf2 .btn{flex:1}
 @media(max-width:480px){.ni{display:block}.nb2{margin-top:10px}.nb2 .btn{flex:1}}
+
+/* 명단(참석자, 회비)과 영수증 */
+.bs{margin:0 0 20px}.nmw{margin-top:16px}.nmg{border-top:1px solid var(--line);padding:12px 0}.nmg h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--ys);font-size:17px}.nmg h3 span{color:var(--ink);font-size:15px;font-weight:600}.nmg h3 i{font-style:normal;font-weight:400}
+.nmc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.nb1{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:16px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.nb1.y{background:#003876;border-color:#003876;color:#fff}.nb1.a{border-style:dashed;border-color:var(--bar);color:var(--sub);font-size:15px}
+.na{display:flex;gap:6px;width:100%;max-width:440px}.na .btn{flex:none;padding:0 14px}.ne{display:flex;gap:4px}.ne input{width:108px}.ne .btn{padding:0 12px}.nmp{margin-top:12px}.nmp textarea{margin-top:8px}.nmp #nmv{margin:8px 0 12px}.nmp b{color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.rcb{grid-column:1/-1;display:grid;gap:8px;justify-items:start;padding:12px;background:var(--soft);border-radius:8px}.rcb label{width:100%}.rcb .btn:not(.k){background:var(--bg)}.sum b.late{color:var(--late)}

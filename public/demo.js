@@ -18,12 +18,14 @@ for(let i=1;i<6;i++)put(`ev:common:tasks:u${i}`,{t:`공통 시험 일 ${i}`,team
 put('ev:common:bud:b1',{n:'경조금',p:2000000,r:0,m:'',o:1});put('ev:common:bud:b2',{n:'화환',p:1000000,r:0,m:'',o:2});
 put('ev:common:cond:c1',{d:'2027-02-03',k:'부고',g:'10기',n:'가나다',t:'모친상',c1:200000,c2:100000,ok:1,x:0,o:1});
 put('ev:newyear:note:n1',{k:'t0',c:'기획·예산·계약',t:'시험 기록입니다. 장소에 전화해 확인했습니다.',by:'김영희',at:'2026-12-27T03:00:00Z',x:0,o:1});
+[['14','시험하나',1],['14','시험두리',''],['3','시험세찬','']].forEach(([g,n,ok],o)=>{put('ev:newyear:att:p'+o,{g,n,ok,x:0,o});put('ev:common:fee:p'+o,{g,n,ok,x:0,o})});
 put('ev:common:ask:a1',{t:'마감 날짜 글자가 더 컸으면 좋겠습니다',w:'할 일',by:'김영희',at:'2026-12-27T03:00:00Z',st:'',re:'',x:0,o:1});
-const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^team:pr_|^ev:(common|handover|own_\w+)(:|$)|:(bud|spon|note|ask|cond):/.test(x.id);
+const err=m=>{throw Object.assign(Error(m),{known:true})},guest=x=>!/^inc:|^team:pr_|^ev:(common|handover|own_\w+)(:|$)|:(bud|spon|note|ask|cond|att|fee):/.test(x.id);
 window.DEMO=async(f,b)=>{await new Promise(r=>setTimeout(r,60));if(b.t&&b.t!==key)err('auth');const gu=role==='guest'||role==='share';
 if(f==='ops_open'){const s=b.since||0,rows=[...D.values()].filter(x=>x.ver>s&&(s||!x.del)&&(!gu||guest(x)&&(role==='guest'||!/^ev:.*:/.test(x.id)))).map(({id,val,del})=>({id,val:gu&&/^team:/.test(id)?Object.fromEntries(Object.entries(val).filter(([k])=>/^[nabo]$/.test(k)||role==='share'&&/^g\d+[cvsofx]t?$/.test(k))):role==='share'?{...Object.fromEntries(Object.entries(val).filter(([k])=>['name','date','fix','time','place','host','common','o'].includes(k))),pre:30}:{...val},del}));return{me:{...me},ver,rows,people:role==='guest'||role==='view'||s?undefined:{'홍길동':'01000000000','김영희':'01000000000'}}}
 if(f==='ops_save'){if(role==='view'||gu)err('role');const clash=[];for(const p of b.patches){const o=D.get(p.id),s={...p.set},own=/:(note|ask):/.test(p.id);
 if(!me.fin&&/^inc:|:bud:/.test(p.id))err('role');if(/:cond:/.test(p.id)){if(p.del)continue;if(!me.cond)err('role')}
+if(/:(att|fee):/.test(p.id)){if(p.del)continue;if(/:fee:/.test(p.id)&&!me.fin)err('role')}
 if(o&&p.del==null){if(o.del)clash.push({id:p.id,gone:true});else for(const k in p.was||{})if((o.val[k]??null)!==p.was[k]&&o.val[k]!==s[k])clash.push({id:p.id,k,old:o.val[k],who:o.who||me.name})}if(own){if(p.del)continue;delete s.by;delete s.at;if(!o)Object.assign(s,{by:me.name,at:at()});else if(role!=='admin'&&o.val.by!==me.name&&!(/:ask:/.test(p.id)&&me.fix&&Object.keys(s).every(k=>k==='st'||k==='re')))err('role')}
 L.unshift({at:at(),who:me.name,item:p.id,old:o?.val||null,new:s,del:p.del??null,t:s.t||o?.val.t,n:s.n||o?.val.n});put(p.id,{...o?.val,...s},p.del??o?.del??false)}return{ok:true,clash}}
 if(f==='_other'){const o=D.get(b.id);D.set(b.id,{...o,val:{...o.val,...b.set},del:!!b.del,ver:++ver,who:'김영희'});return}/* 시험용: 다른 분이 고친 것처럼 */
