@@ -30,7 +30,7 @@ rej.push({p:sending[0],m:e.message});sending=[]}
 if(one)one--;
 if(rej.length&&!one){const J=rej;rej=[];if(typing())document.activeElement.blur();const v=J.every(j=>j.m==='role'),fin=J.some(j=>/^inc:|:bud:/.test(j.p.id)||'total'in(j.p.set||{})),x=texts(J.map(j=>j.p));
 if(x)showText(v?'고칠 권한이 없어 저장되지 않은 내용입니다. 필요하면 복사해 두세요':'저장되지 않은 내용입니다. 필요하면 복사해 두세요',x);
-say(v?(fin?'예산은 운영총괄과 재무국 책임자만 고칠 수 있어 전 내용으로 돌렸습니다':'고칠 권한이 없는 것이 있어 그것만 전 내용으로 돌렸습니다'):`${J.length}개를 저장하지 못해 그것만 전 내용으로 돌렸습니다`);ver=0;pull(1)}
+say(v?(fin?'예산은 재무국에서만 고칠 수 있어 전 내용으로 돌렸습니다':'고칠 권한이 없는 것이 있어 그것만 전 내용으로 돌렸습니다'):`${J.length}개를 저장하지 못해 그것만 전 내용으로 돌렸습니다`);ver=0;pull(1)}
 if(queue.length)pump()}
 const typing=()=>app.contains(document.activeElement)&&(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.tagName==='SELECT'&&Date.now()-picking<30000);
 async function pull(force){if(busy||!tok||!force&&(typing()||document.hidden))return;if(iso(new Date())!==today&&!queue.length&&!sending.length)return location.reload();busy=true;
