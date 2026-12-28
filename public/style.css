@@ -167,3 +167,10 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 .gt .c{margin-top:6px}.gt td.g:not(:has(input:not(:placeholder-shown))) .c{display:none}.gt td:first-child{padding-top:20px}
 @media(min-width:721px){.gt th:nth-last-child(2){padding-left:0}}
 @media(max-width:720px){.gt td:first-child{padding-top:0}.gt td.g:has(input:not(:placeholder-shown)){grid-column:1/-1;display:grid;grid-template-columns:156px minmax(0,1fr);gap:6px}.gt td.g:has(input:not(:placeholder-shown))::before,.gt td.g input:first-of-type{grid-column:1/-1}.gt .c{margin-top:0}}
+.evp{display:block}.info .w{grid-column:1/-1}
+/* 기수 운영진 공유 화면 */
+.shs{margin-top:28px}.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:20px 0}.shs .sh:last-child{border-bottom:1px solid var(--line)}
+.shd b{display:block;font-size:20px;font-weight:800;color:var(--ys);letter-spacing:-.01em}.shd span{font-size:14px;color:var(--sub)}.sh h2{margin:0;font-size:20px;font-weight:700}.sh dl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:16px}.sh dt{color:var(--sub);font-size:14px;line-height:1.7}.sh dd{margin:0}.sh.past{opacity:.6}
+.shp b{font-size:17px}.shg>b{color:var(--ys)}.shg span span{display:inline-block;margin-right:16px}
+@media(max-width:720px){.sh{grid-template-columns:minmax(0,1fr)}.shd{display:flex;align-items:baseline;gap:10px}.dr.shg{grid-template-columns:52px minmax(0,1fr)}.shg span span{display:block;margin:0}}
+.sub a[href="#team"]{color:var(--ys);font-weight:700}
