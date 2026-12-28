@@ -163,7 +163,7 @@ html{scroll-padding:132px 0 24px}
 /* 아이폰은 기본 모양의 고르는 칸에서 min-height를 따르지 않아 직접 그린다 */
 select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
 .af .gw{padding:9px 10px}
-.evp{display:block}.etc{margin-top:20px}.etc .row{margin-top:12px}.info .w{grid-column:1/-1}
+.evp{display:block}.grp.cut .t:nth-of-type(n+6){display:none}.fq-on .grp.cut .t:not([hidden]){display:grid}.fq-on .all{display:none}.all{margin:12px 8px 0 0}.info .w{grid-column:1/-1}
 /* 기수 운영진 공유 화면 */
 .shs{margin-top:28px}.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:20px 0}.shs .sh:last-child{border-bottom:1px solid var(--line)}
 .shd b{display:block;font-size:20px;font-weight:800;color:var(--ys);letter-spacing:-.01em}.shd span{font-size:14px;color:var(--sub)}.sh h2{margin:0;font-size:20px;font-weight:700}.sh dl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:16px}.sh dt{color:var(--sub);font-size:14px;line-height:1.7}.sh dd{margin:0}.sh.past{opacity:.6}
