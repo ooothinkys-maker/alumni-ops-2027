@@ -3,7 +3,7 @@
 // 저장: 화면의 S를 줄 단위(R)로 펼쳐 바뀐 칸만 보낸다
 const API='https://bwksdsfqdtmrrcqtnxzw.supabase.co/rest/v1/rpc/',PUB='sb_publishable_UTFtYe6KyGBxF1qixf4MWg_Qtl7osQ6',TK='ops27-key',GK='ops27-guest';
 let R=new Map(),queue=[],sending=[],ver=0,tok='',setup='',MEM=[],LOG=null,TEL={},busy=false,bad=false;
-let gk=false;const SHARE=()=>me?.role==='share',GUEST=()=>me?.role==='guest'||SHARE(),VIEW=()=>me?.role==='view'||GUEST(),EDIT=new Set(['newt','addto','ok','dok','sok','addt','addd','addb','fit','adds','del','undo','note','ned','ndel','ask','adel','addc','cok','cdel','addp','nmok','nmopen','nmed','nmadd','nmpa','nmput','nmdel','rcadd','rcdel']);
+let gk=false;const SHARE=()=>me?.role==='share',GUEST=()=>me?.role==='guest'||SHARE(),VIEW=()=>me?.role==='view'||GUEST(),EDIT=new Set(['newt','addto','ok','dok','sok','addt','addd','addb','fit','adds','del','undo','note','ned','ndel','ask','adel','addc','cok','cdel','addp','nmok','nmed','nmadd','nmpa','nmput','nmdel','rcadd','rcdel']);
 async function rpc(f,b){if(window.DEMO)return DEMO(f,b);const c=new AbortController(),x=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+f,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:document.hidden&&JSON.stringify(b).length<20000,signal:c.signal});const j=await r.json().catch(()=>null);if(!r.ok){const e=Error(j?.message||'http '+r.status);/* known: 서버가 받지 않은 것. 다시 보내도 같다. 그 밖은 통신 문제로 보고 다시 보낸다 */e.known=['auth','role','bad','full','self','used'].includes(j?.message)||[400,409,413,422].includes(r.status);throw e}return j}finally{clearTimeout(x)}}
 const KIDS=['tasks','day','bud','spon','note','ask','cond','att','fee'],rid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),byO=(a,b)=>(a.o??0)-(b.o??0);
 const build=m=>{const s={teams:[],prof:[],inc:[],ev:[]},E={};for(const[k,v]of m){const a=k.split(':');if(a.length===2){const x={...v,id:a[1]};if(a[0]==='ev'){for(const c of KIDS)x[c]=[];E[a[1]]=x;s.ev.push(x)}else s[a[0]!=='team'?'inc':/^pr_/.test(a[1])?'prof':'teams'].push(x)}}
@@ -30,7 +30,7 @@ rej.push({p:sending[0],m:e.message});sending=[]}
 if(one)one--;
 if(rej.length&&!one){const J=rej;rej=[];if(typing())document.activeElement.blur();const v=J.every(j=>j.m==='role'),fin=J.some(j=>/^inc:|:bud:/.test(j.p.id)||'total'in(j.p.set||{})),x=texts(J.map(j=>j.p));
 if(x)showText(v?'고칠 권한이 없어 저장되지 않은 내용입니다. 필요하면 복사해 두세요':'저장되지 않은 내용입니다. 필요하면 복사해 두세요',x);
-say(v?(fin?'예산은 운영총괄과 재무국 책임자만 고칠 수 있어 전 내용으로 돌렸습니다':'고칠 권한이 없는 것이 있어 그것만 전 내용으로 돌렸습니다'):`${J.length}개를 저장하지 못해 그것만 전 내용으로 돌렸습니다`);ver=0;pull(1)}
+say(v?(fin?'예산은 재무국에서만 고칠 수 있어 전 내용으로 돌렸습니다':'고칠 권한이 없는 것이 있어 그것만 전 내용으로 돌렸습니다'):`${J.length}개를 저장하지 못해 그것만 전 내용으로 돌렸습니다`);ver=0;pull(1)}
 if(queue.length)pump()}
 const typing=()=>app.contains(document.activeElement)&&(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.tagName==='SELECT'&&Date.now()-picking<30000);
 async function pull(force){if(busy||!tok||!force&&(typing()||document.hidden))return;if(iso(new Date())!==today&&!queue.length&&!sending.length)return location.reload();busy=true;
