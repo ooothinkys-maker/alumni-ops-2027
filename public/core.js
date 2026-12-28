@@ -77,6 +77,6 @@ try{tok=localStorage.getItem(TK)||'';gk=!tok;tok||=localStorage.getItem(GK)||''}
 if(APPQ()&&!ALONE)return appPage();/* 기억된 링크가 다른 분 것일 수 있어 늘 자기 링크를 붙여 넣게 한다 */
 if(tok)start();else{$('nav').hidden=true;app.innerHTML=gate('운영진 전용 화면입니다. 운영국장에게 받은 개인 링크로 들어와 주세요.')+PASTE}}
 history.scrollRestoration='manual';
-addEventListener('hashchange',e=>{if(/^#(k|g|setup)=/.test(location.hash))return boot();const was=new URL(e.oldURL).hash.slice(1)||'year',now=location.hash.slice(1)||'year';spot[was]=scrollY;just='';if($('#dlg').open)$('#dlg').close();dropNew(open);if(meta(now))tab=toBud?'bud':'tasks';toBud=false;open=null;ned='';inf=false;nmReset();if(location.hash!=='#team')LOG=null;draw(1);if(meta(was)&&spot[now])scrollTo(0,spot[now])});
+addEventListener('hashchange',e=>{if(/^#(k|g|setup)=/.test(location.hash))return boot();const was=new URL(e.oldURL).hash.slice(1)||'year',now=location.hash.slice(1)||'year';spot[was]=scrollY;just='';if($('#dlg').open)$('#dlg').close();dropNew(open);if(meta(now))tab=toTab||'tasks';toTab='';open=null;ned='';inf=false;nmReset();if(location.hash!=='#team')LOG=null;draw(1);if(meta(was)&&spot[now])scrollTo(0,spot[now])});
 setInterval(pull,8000);addEventListener('focusout',()=>setTimeout(pull,300));document.addEventListener('visibilitychange',()=>pull());addEventListener('beforeunload',e=>{commit();if(queue.length||sending.length)e.preventDefault()});
 boot();
