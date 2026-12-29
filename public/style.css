@@ -273,3 +273,8 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .c1{--c:light-dark(#dfe9f5,#1c3350);--e:light-dark(#c9d8ea,#2d4a6b)}.c2{--c:light-dark(#eaf1f9,#19293c);--e:light-dark(#d5e1ef,#2a3d54)}.c3{--c:light-dark(#f3f6fa,#171f29);--e:light-dark(#dfe6ef,#2c3743)}
 .grp.ge,.cat{border-color:var(--e)}.etc{background:none;border-top:1px solid var(--line);border-radius:0;margin-inline:0;padding:28px 0 0}.etc .cat{margin-inline:-12px}
 @media(max-width:720px){.etc .cat{margin-inline:-8px}}
+/* 연간 띠의 점 옆 말풍선 */
+.tr .dday{--b:light-dark(#d3e3f6,#234a75);position:absolute;top:50%;z-index:1;translate:15px -50%;padding:2px 8px;border-radius:8px;background:var(--b);color:light-dark(#003876,#e3eefb);font-size:12px;font-weight:700;line-height:18px;white-space:nowrap}
+.tr .dday::before{content:"";position:absolute;top:50%;left:-3px;width:8px;height:8px;margin-top:-4px;border-radius:1px;rotate:45deg;background:var(--b)}
+.tr .dday.l{translate:calc(-100% - 15px) -50%}.tr .dday.l::before{left:auto;right:-3px}
+@media(min-width:900px){.tr .dday.l.r{translate:15px -50%}.tr .dday.l.r::before{left:-3px;right:auto}}
