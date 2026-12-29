@@ -163,7 +163,7 @@ html{scroll-padding:132px 0 24px}
 /* 아이폰은 기본 모양의 고르는 칸에서 min-height를 따르지 않아 직접 그린다 */
 select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
 .af .gw{padding:9px 10px}
-.evp{display:block}.grp.cut .t:nth-of-type(n+6){display:none}.fq-on .grp.cut .t:not([hidden]){display:grid}.fq-on .all{display:none}.all{margin:12px 8px 0 0}.info .w{grid-column:1/-1}
+.evp{display:block}.grp.shut>:not(h3){display:none}.fq-on .grp.shut .t:not([hidden]){display:grid}.info .w{grid-column:1/-1}
 /* 기수 운영진 공유 화면 */
 .shs{margin-top:28px}.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:20px 0}.shs .sh:last-child{border-bottom:1px solid var(--line)}
 .shd b{display:block;font-size:20px;font-weight:800;color:var(--ys);letter-spacing:-.01em}.shd span{font-size:14px;color:var(--sub)}.sh h2{margin:0;font-size:20px;font-weight:700}.sh dl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:16px}.sh dt{color:var(--sub);font-size:14px;line-height:1.7}.sh dd{margin:0}.sh.past{opacity:.6}
@@ -171,21 +171,20 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 @media(max-width:720px){.sh{grid-template-columns:minmax(0,1fr)}.shd{display:flex;align-items:baseline;gap:10px}.dr.shg{grid-template-columns:52px minmax(0,1fr)}.shg span span{display:block;margin:0}}
 .sub a[href="#team"]{color:var(--ys);font-weight:700}
 /* 기수별 운영진: 이름 아래 연락처와 메일. 셋 다 비어 있으면 이름 칸만 보인다. 넓은 화면은 표(제목 줄이 메뉴 바로 아래 따라옴), 900 아래는 기수별 묶음 */
-.gt .c{margin-top:6px}.gt td.g:not(:has(input:not(:placeholder-shown))) .c{display:none}
+.gt .c{margin-top:6px}
 @media(min-width:900px){.gt th:first-child{width:56px}.gt thead th,.gt thead th:nth-last-child(2){position:sticky;top:64px;z-index:2;padding:12px 7px;background:light-dark(#dce7f4,#17324f);font-size:16px;font-weight:800;color:var(--ys)}.gt th:first-child{border-radius:8px 0 0 8px}.gt th:last-child{border-radius:0 8px 8px 0}.gt td{padding-right:6px}.gt td:first-child{padding:20px 0 0 7px}.gt input{padding:0 6px;letter-spacing:-.03em}}
 @media(max-width:899px){.gt thead{display:none}.gt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;border-top:1px solid var(--line);padding:14px 0}.gt td{border:0;padding:0}.gt td:first-child{grid-column:1/-1}.gt td:first-child b{font-size:18px}.gt td.g::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--ys);margin-bottom:2px}}
-@media(max-width:720px){.gt tr{grid-template-columns:1fr 1fr}.gt td.g:has(input:not(:placeholder-shown)){grid-column:1/-1;display:grid;grid-template-columns:156px minmax(0,1fr);gap:6px}.gt td.g:has(input:not(:placeholder-shown))::before,.gt td.g input:first-of-type{grid-column:1/-1}.gt .c{margin-top:0}}
+@media(max-width:720px){.gt tr{grid-template-columns:1fr 1fr}.gt td.g2{grid-column:1/-1}}
 
 /* 연간 맨 위: 큰 제목 아래 「이번 행사」 상자 */
 .yt{text-wrap:balance;word-break:keep-all}.now{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;max-width:640px}.now .tag{display:inline-block;padding:3px 9px;border-radius:5px;background:var(--ys);color:var(--bg);font-size:13px;font-weight:700}.now h2{margin-top:8px}.now h2 a{color:inherit;text-decoration:none}.now p{margin-top:4px;font-size:15px}
 /* 운영진 화면의 세 묶음: 남색, 초록, 자주. 제목 띠와 테두리 색으로 구분 */
 .c1{--c:light-dark(#003876,#1d4f8c);--ct:light-dark(#e9f0f9,#14253a)}.c2{--c:light-dark(#1d6146,#24704f);--ct:light-dark(#e6f3ec,#13291f)}.c3{--c:light-dark(#84303f,#8f3b4b);--ct:light-dark(#faecee,#331a1f)}
-.cj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.cb{min-height:64px;padding:10px 14px;border-radius:8px;background:var(--ct);border-left:6px solid var(--c)}.cb b{display:block;line-height:1.35}.cb span{font-size:14px;color:var(--sub)}
 .cat{margin:32px -12px 0;padding:0 11px 18px;border:1px solid var(--c);border-radius:12px;scroll-margin-top:80px}.cat>h2{margin:0 -12px 16px;padding:13px 16px;border-radius:12px 12px 0 0;background:var(--c);color:#fff;font-size:21px;font-weight:800}.cat h3{font-size:18px;font-weight:700}.cs{margin-top:28px}
 .c2 .gt td:first-child b,.c2 .gt td.g::before{color:light-dark(#1d6146,#86cfac)}
 .pt th:nth-child(1){width:18%}.pt th:nth-child(2){width:17%}.pt th:nth-child(3){width:23%}
 @media(min-width:900px){.gt thead th,.gt thead th:nth-last-child(2){background:var(--ct);color:light-dark(#1d6146,#86cfac)}}
-@media(max-width:720px){.cj{grid-template-columns:1fr}.cb{min-height:52px}.cat{margin-inline:-8px;padding-inline:7px;scroll-margin-top:12px}.cat>h2{margin-inline:-8px;padding-inline:12px;font-size:19px}.pt td:first-child{grid-column:auto}.pt td:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:720px){.cat{margin-inline:-8px;padding-inline:7px;scroll-margin-top:12px}.cat>h2{margin-inline:-8px;padding-inline:12px;font-size:19px}.pt td:first-child{grid-column:auto}.pt td:nth-child(n+3){grid-column:1/-1}}
 .pt .btn{white-space:nowrap}.pt thead th{padding:12px 8px 12px 10px;background:var(--ct);color:light-dark(#84303f,#f0b3bd);font-size:16px;font-weight:800}.pt th:last-child:empty{width:80px}.pt td:last-child{padding-right:0;text-align:right}.c2 .shg>b{color:light-dark(#1d6146,#86cfac)}
 /* 총동문회 공유 링크: 조직도와 기수별 연락처 */
 .org{padding-top:2px}.org>div{display:grid;gap:12px;justify-content:center;position:relative}.r1{grid-template-columns:minmax(0,300px)}.r2{grid-template-columns:repeat(2,minmax(0,260px));column-gap:64px!important;padding-top:36px}.r3{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch!important;padding-top:56px}
@@ -227,3 +226,18 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 .hit{background:light-dark(#e9f0f9,#1d3552);box-shadow:0 0 0 8px light-dark(#e9f0f9,#1d3552);border-radius:6px}
 @media(hover:hover){.fi:hover .fx b{text-decoration:underline}}
 nav a[href="#todo"]{position:relative}#newn{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:#d92d20;color:#fff;font-size:12px;font-weight:800;line-height:1}#newn[hidden]{display:none}@media(max-width:767px){#newn{position:absolute;top:4px;right:8px;margin:0}}
+/* 운영진: 함께 할 사람이 여럿인 칸은 글 줄 수만큼만 높게 */
+.own textarea.tb{grid-column:1/-1;min-height:44px;padding:9px 10px;line-height:24px;field-sizing:content;resize:none;letter-spacing:-.03em}
+/* 연간 계획: 할 일이 얼마나 끝났는지 보여 주는 막대 */
+.pb,.pb em{display:block;height:6px;border-radius:3px}.pb{width:88px;margin:5px 0 4px auto;background:light-dark(#d5dbe3,#3a4552);overflow:hidden}.pb em{background:var(--ys)}
+/* 할 일: 행사 제목 줄. 누르면 펼치고, 오른쪽에 진행률 */
+.gal{display:flex;justify-content:flex-end;margin-top:20px}.gal+.grp{margin-top:10px}.ge{margin-top:0;border-top:1px solid var(--line)}.ge:last-of-type{border-bottom:1px solid var(--line)}.ge:not(.shut){padding-bottom:20px}.grp.ge h3{padding:0;display:block}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:12px 4px 12px 0;text-align:left}.gn{font-size:18px;font-weight:800;color:var(--ys);line-height:1.3}.gb>.sub{grid-column:1/3;font-weight:400;font-size:14px}.gv{font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 8px;white-space:nowrap}.gv .pb{width:72px;margin:0}
+.gb::after{content:"";grid-area:1/3/3/4;width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;rotate:45deg;justify-self:center;margin-top:-4px}.gb[aria-expanded=true]::after{rotate:225deg;margin-top:4px}.evo{margin:12px 8px 0 0}
+@media(min-width:721px){.gv .pb{width:160px}}
+/* 예산·운영진: 접고 펼치는 큰 제목 */
+.ac.shut>:not(h2){display:none}.ac>h2>button{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:2px 14px;align-items:center;width:100%;min-height:56px;padding:10px 4px 10px 0;text-align:left;font-weight:inherit}.ac>h2>button::after{content:"";width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;rotate:45deg;justify-self:center;margin-top:-4px}.ac>h2>button[aria-expanded=true]::after{rotate:225deg;margin-top:4px}
+.ac:not(.cat){margin-top:0;border-top:1px solid var(--line);scroll-margin-top:80px}.ac:not(.cat):not(.shut){padding-bottom:28px}.ac:not(.cat)>h2{margin:0;font-size:18px}.as2{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat.ac{margin-top:12px}.cat.ac.shut{padding-bottom:0}.cat.ac>h2{padding:0}.cat.ac.shut>h2{margin-bottom:0;border-radius:11px}.cat.ac>h2>button{color:#fff;padding:12px 18px 12px 16px;grid-template-columns:minmax(0,1fr) 12px;min-height:64px}.cat.ac>h2>button::after{border-color:#fff;grid-area:1/2/3/3}.cat .as2{grid-area:2/1;font-size:14px;font-weight:400;white-space:normal}
+@media(max-width:480px){.ac:not(.cat)>h2>button{grid-template-columns:minmax(0,1fr) 12px}.ac:not(.cat)>h2>button::after{grid-area:1/2/3/3}.ac:not(.cat) .as2{grid-area:2/1;font-size:16px}}
+.grp.ge.shut h3{border-bottom:0}.grp.ge h3 .gb>.sub{color:var(--sub);font-weight:400;font-size:14px}.grp.ge h3 .late{color:var(--late);font-weight:600}
