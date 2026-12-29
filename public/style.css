@@ -7,7 +7,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.25;letter-spacing:-.02em}h2{font-size:20px;letter-spacing:-.01em}h3{font-size:16px}
-.sub{color:var(--sub);font-size:14px}.late{color:var(--late);font-weight:700}
+.sub{color:var(--sub);font-size:14px}.late{color:var(--late);font-weight:700}.mi{color:var(--late)}
 .wrap{max-width:1080px;margin:auto;padding:0 16px}
 .note{background:var(--soft);font-size:13px;color:var(--sub);padding:8px 0}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
