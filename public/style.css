@@ -273,3 +273,6 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .c1{--c:light-dark(#dfe9f5,#1c3350);--e:light-dark(#c9d8ea,#2d4a6b)}.c2{--c:light-dark(#eaf1f9,#19293c);--e:light-dark(#d5e1ef,#2a3d54)}.c3{--c:light-dark(#f3f6fa,#171f29);--e:light-dark(#dfe6ef,#2c3743)}
 .grp.ge,.cat{border-color:var(--e)}.etc{background:none;border-top:1px solid var(--line);border-radius:0;margin-inline:0;padding:28px 0 0}.etc .cat{margin-inline:-12px}
 @media(max-width:720px){.etc .cat{margin-inline:-8px}}
+/* 연간 띠의 점 옆 날짜 */
+.tr .dl{position:absolute;bottom:calc(50% + 10px);z-index:1;padding:0 4px;border-radius:4px;background:var(--bg);font-size:14px;line-height:1.4;white-space:nowrap;color:var(--ink)}.tr .dl b{display:inline;margin-left:4px;color:var(--ys);font-weight:700}
+@media(max-width:720px){.ev .tr{height:48px;min-height:48px}.tr i,.tr u{top:36px}.tr .dl{bottom:auto;top:4px;font-size:13px}}
