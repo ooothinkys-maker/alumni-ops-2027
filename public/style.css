@@ -179,7 +179,7 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 /* 연간 맨 위: 큰 제목 아래 「이번 행사」 상자 */
 .yt{text-wrap:balance;word-break:keep-all}.now{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;max-width:640px}.now .tag{display:inline-block;padding:3px 9px;border-radius:5px;background:var(--ys);color:var(--bg);font-size:13px;font-weight:700}.now h2{margin-top:8px}.now h2 a{color:inherit;text-decoration:none}.now p{margin-top:4px;font-size:15px}
 /* 운영진 화면의 세 묶음: 남색, 초록, 자주. 제목 띠와 테두리 색으로 구분 */
-.c1{--c:light-dark(#003876,#1d4f8c);--ct:light-dark(#e9f0f9,#14253a)}.c2{--c:light-dark(#245a96,#2c639f);--ct:light-dark(#edf3fa,#172a3e)}.c3{--c:light-dark(#40719f,#3f6f9d);--ct:light-dark(#f1f6fa,#1a2c3c)}
+.c1{--ct:light-dark(#e9f0f9,#14253a)}.c2{--ct:light-dark(#edf3fa,#172a3e)}.c3{--ct:light-dark(#f1f6fa,#1a2c3c)}
 .cat{margin:32px -12px 0;padding:0 11px 18px;border:1px solid var(--c);border-radius:12px;scroll-margin-top:80px}.cat>h2{margin:0 -12px 16px;padding:13px 16px;border-radius:12px 12px 0 0;background:var(--c);color:#fff;font-size:21px;font-weight:800}.cat h3{font-size:18px;font-weight:700}.cs{margin-top:28px}
 .c2 .gt td:first-child b,.c2 .gt td.g::before{color:light-dark(#245a96,#a3c8ee)}
 .pt th:nth-child(1){width:18%}.pt th:nth-child(2){width:17%}.pt th:nth-child(3){width:23%}
@@ -188,7 +188,7 @@ select:enabled:not(.lv){-webkit-appearance:none;appearance:none;height:44px;padd
 .pt .btn{white-space:nowrap}.pt thead th{padding:12px 8px 12px 10px;background:var(--ct);color:light-dark(#2f618f,#b4d3ee);font-size:16px;font-weight:800}.pt th:last-child:empty{width:80px}.pt td:last-child{padding-right:0;text-align:right}.c2 .shg>b{color:light-dark(#245a96,#a3c8ee)}
 /* 총동문회 공유 링크: 조직도와 기수별 연락처 */
 .org{padding-top:2px}.org>div{display:grid;gap:12px;justify-content:center;position:relative}.r1{grid-template-columns:minmax(0,300px)}.r2{grid-template-columns:repeat(2,minmax(0,260px));column-gap:64px!important;padding-top:36px}.r3{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch!important;padding-top:56px}
-.ob{background:var(--ct);border:1px solid light-dark(#c3d3e6,#2d4a6b);border-radius:10px;padding:12px;text-align:center;position:relative;z-index:1}.ob.o1{background:var(--c);border-color:var(--c);color:#fff}
+.ob{background:var(--ct);border:1px solid light-dark(#c3d3e6,#2d4a6b);border-radius:10px;padding:12px;text-align:center;position:relative;z-index:1}.ob.o1{background:light-dark(#003876,#1d4f8c);border-color:light-dark(#003876,#1d4f8c);color:#fff}
 .ou{display:block;font-weight:700;color:var(--ys)}.o1 .ou,.o1 .tl{color:#fff!important}.od{display:block;font-size:13px;color:var(--sub)}.ob b{display:block;font-size:20px;line-height:1.3;margin-top:6px}.om{display:block;margin-top:10px;padding-top:8px;border-top:1px solid light-dark(#c3d3e6,#2d4a6b);font-size:14px}.om span{display:inline-block;margin:0 6px}
 .tl{display:inline-flex;align-items:center;min-height:44px;color:var(--ys);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.btn.sm{min-height:44px;padding:0 12px;margin-left:8px;font-size:14px;color:var(--ink);background:var(--bg)}
 .r2::before,.r3::before{content:'';position:absolute;left:50%;top:0;width:2px;background:light-dark(#8ea9c8,#48688f)}.r2::before{height:100%}.r3::before{height:28px}.r3::after{content:'';position:absolute;top:28px;left:calc((100% - 24px)/6 - 1px);right:calc((100% - 24px)/6 - 1px);height:2px;background:light-dark(#8ea9c8,#48688f)}
@@ -249,7 +249,7 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 /* 예산: 1~5번 계산과 떨어뜨려 놓는 기타 내역 */
 .etc{margin:56px -12px 0;padding:20px 12px 12px;background:var(--soft);border-radius:12px}.etc>h2{margin:0 0 4px;font-size:21px}.etc>.sub{margin-bottom:16px}.etc .ac:last-child{border-bottom:0}.etc .btn:not(.k),.etc .box{background:var(--bg)}
 @media(max-width:720px){.etc{margin-inline:-8px;padding-inline:8px}}
-/* 색은 모두 파란 계열: c1 진한 남색, c2 중간 파랑, c3 옅은 파랑. 할 일은 공통·총동 행사·14기 원우회, 예산은 1~5번·기타 내역 */
+/* 색은 모두 파란 계열이고 상자는 옅게: c1, c2, c3 순서로 더 옅다. 할 일은 공통·총동 행사·14기 원우회, 예산은 1~5번·기타 내역 */
 .cat.bx .as2{font-size:16px;font-weight:700}.cat .as2 .late{color:#ffc9c2}.etc .cat{background:var(--bg);margin-inline:0;scroll-margin-top:80px}.etc .cat>h2{margin-inline:-12px}
 @media(max-width:720px){.etc .cat>h2{margin-inline:-8px}}
 /* 두 사람만 보는 메시지 */
@@ -261,3 +261,15 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .db{display:inline-block;max-width:82%;padding:10px 13px;border-radius:14px;background:var(--soft);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.dq .db{display:block;width:fit-content}.me1 .db{background:light-dark(#003876,#1d4f8c);color:#fff}.me1 .db a{color:#fff}.db.dx,.me1 .db.dx{background:none;border:1px solid var(--line);color:var(--sub);font-size:14px}
 #dms1{padding:0 16px;font-size:14px}#dms1:not(:empty){padding-bottom:8px}.df{display:flex;gap:8px;align-items:flex-end;flex:none;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.df textarea{flex:1;min-height:44px;max-height:132px;margin:0;padding:9px 11px;font-size:16px;line-height:24px;field-sizing:content;resize:none}.df .btn{flex:none}
 @media(max-width:600px){#dm.talk{width:100vw;max-width:none;border-radius:0;margin:0;top:var(--vt,0);height:var(--vh,100dvh)!important}.dh{padding-top:env(safe-area-inset-top)}}@media(max-width:720px){#dms{margin-inline:-8px;padding:14px 12px}}
+/* 색 쓰는 법: 진한 남색은 메뉴바, 지금 고른 것, 화면마다 가장 중요한 단추 하나에만 */
+.gb,.cat>h2,.cat.ac>h2>button{color:var(--ys)}
+.gb::after,.cat.ac>h2>button::after{border-color:var(--ys)}
+.grp.ge h3 .gb>.sub,.cat .as2,.gv{color:var(--sub)}.cat.bx .as2{color:var(--ink)}.gn{font-weight:700}.cat>h2{font-weight:700}
+.gb .pb{background:light-dark(#c0cfe1,#43566b)}.gb .pb em{background:var(--ys)}
+.grp.ge h3 .late{background:none;padding:0;color:var(--late);font-size:14px}.cat .as2 .late{color:var(--late)}
+.gb:focus-visible,.dh button:focus-visible{outline-color:var(--ys)}
+.gal .btn{background:var(--soft);color:var(--ys)}
+.nws{background:var(--soft);color:var(--ys)}.nws h2{color:var(--ys)}#news .nwo{background:var(--soft);color:var(--ys)}
+.c1{--c:light-dark(#dfe9f5,#1c3350);--e:light-dark(#c9d8ea,#2d4a6b)}.c2{--c:light-dark(#eaf1f9,#19293c);--e:light-dark(#d5e1ef,#2a3d54)}.c3{--c:light-dark(#f3f6fa,#171f29);--e:light-dark(#dfe6ef,#2c3743)}
+.grp.ge,.cat{border-color:var(--e)}.etc{background:none;border-top:1px solid var(--line);border-radius:0;margin-inline:0;padding:28px 0 0}.etc .cat{margin-inline:-12px}
+@media(max-width:720px){.etc .cat{margin-inline:-8px}}
