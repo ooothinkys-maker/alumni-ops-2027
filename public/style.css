@@ -18,11 +18,11 @@ main.wrap{padding-block:32px 96px}section{margin-top:40px}.head{display:flex;fle
 .btn{min-height:44px;padding:0 16px;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px;text-align:center}.btn.k{background:var(--ys);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 /* 연간 띠 */
-.yr{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:0 16px}
-.yr>*{align-self:center}.mon{display:grid;grid-template-columns:repeat(13,1fr);font-size:13px;color:var(--sub)}
+.yr{display:grid;grid-template-columns:200px minmax(0,1fr) 88px;gap:0 14px}
+.yr>*{align-self:center}.mon{display:grid;grid-template-columns:repeat(14,1fr);font-size:13px;color:var(--sub)}
 a.ev{display:contents;color:inherit;text-decoration:none}
 .ev>*{padding:12px 0}.ev b{display:block;line-height:1.35}
-.tr{position:relative;height:100%;min-height:60px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/13) 100%;border-right:1px solid var(--line)}
+.tr{position:relative;height:100%;min-height:60px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/14) 100%;border-right:1px solid var(--line)}
 .tr i{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px 0 0 5px;background:var(--bar)}
 .tr u{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--ink)}
 .tr s{position:absolute;top:0;bottom:0;width:2px;background:var(--late)}
@@ -274,7 +274,8 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .grp.ge,.cat{border-color:var(--e)}.etc{background:none;border-top:1px solid var(--line);border-radius:0;margin-inline:0;padding:28px 0 0}.etc .cat{margin-inline:-12px}
 @media(max-width:720px){.etc .cat{margin-inline:-8px}}
 /* 연간 띠의 점 옆 말풍선 */
-.tr .dday{--b:light-dark(#d3e3f6,#234a75);position:absolute;top:50%;z-index:1;translate:15px -50%;padding:2px 8px;border-radius:8px;background:var(--b);color:light-dark(#003876,#e3eefb);font-size:12px;font-weight:700;line-height:18px;white-space:nowrap}
+.tr .dday{--b:light-dark(#d3e3f6,#234a75);position:absolute;top:50%;z-index:1;translate:12px -50%;padding:2px 6px;border-radius:8px;background:var(--b);color:light-dark(#003876,#e3eefb);font-size:12px;font-weight:700;line-height:18px;white-space:nowrap}
 .tr .dday::before{content:"";position:absolute;top:50%;left:-3px;width:8px;height:8px;margin-top:-4px;border-radius:1px;rotate:45deg;background:var(--b)}
-.tr .dday.l{translate:calc(-100% - 15px) -50%}.tr .dday.l::before{left:auto;right:-3px}
-@media(min-width:900px){.tr .dday.l.r{translate:15px -50%}.tr .dday.l.r::before{left:-3px;right:auto}}
+/* 마지막 1월 칸은 말풍선이 들어갈 만큼(--dr) 넓다 */
+.yr{--dr:56px}.mon,.ev .tr{margin-right:var(--dr)}.tr{border-right:0}.tr::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--dr)*-1);width:1px;background:var(--line)}.mon i{font-style:normal}
+@media(max-width:900px){.yr{--dr:68px}.mon i:not(.j){display:none}}@media(max-width:720px){.yr{--dr:74px}}
