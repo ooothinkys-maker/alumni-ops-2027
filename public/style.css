@@ -279,3 +279,4 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 /* 마지막 1월 칸은 말풍선이 들어갈 만큼(--dr) 넓다 */
 .yr{--dr:56px}.mon,.ev .tr{margin-right:var(--dr)}.tr{border-right:0}.tr::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--dr)*-1);width:1px;background:var(--line)}.mon i{font-style:normal}
 @media(max-width:900px){.yr{--dr:68px}.mon i:not(.j){display:none}}@media(max-width:720px){.yr{--dr:74px}}
+.cd .rcb{background:var(--soft);margin-top:4px}.cd .rcb .two{width:100%}.cd .rcb>b{color:var(--ys)}

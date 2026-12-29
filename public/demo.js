@@ -16,7 +16,7 @@ put(e,{own:/^own_/.test(id)?1:0,mon:id==='own_golf'?1:0,name,date,time:id==='new
 put(e+':day:d1',{h:'18:00',t:'손님 맞이',team:'담당',a:'김영희',ok:0,o:1});put(e+':bud:b1',{n:'식사',p:2000000,r:0,m:'',o:1});put(e+':bud:b2',{n:'인쇄물',p:1000000,r:0,m:'',o:2});put(e+':spon:s1',{g:'10기',n:'시험 찬조',t:'현금',r:100000,ok:0,o:1})});
 for(let i=1;i<6;i++)put(`ev:common:tasks:u${i}`,{t:`공통 시험 일 ${i}`,team:'재무국',d:`2027-0${i+3}-20`,m:'',a:'',b:'',ok:'',lv:'',s:1,x:0,o:9+i});
 put('ev:common:bud:b1',{n:'경조금',p:2000000,r:0,m:'',o:1});put('ev:common:bud:b2',{n:'화환',p:1000000,r:0,m:'',o:2});
-put('ev:common:cond:c1',{d:'2027-02-03',k:'부고',g:'10기',n:'가나다',t:'모친상',c1:200000,c2:100000,ok:1,x:0,o:1});
+put('ev:common:cond:c1',{d:'2027-02-03',k:'부고',g:'10기',n:'가나다',t:'모친상',c1:200000,c2:100000,ok:1,x:0,o:1,gk:'',pl:'',fd:'',bu:'',rc:''});
 put('ev:newyear:note:n1',{k:'t0',c:'기획·예산·계약',t:'시험 기록입니다. 장소에 전화해 확인했습니다.',by:'김영희',at:'2026-12-27T03:00:00Z',x:0,o:1});
 [['14','시험하나',1],['14','시험두리',''],['3','시험세찬','']].forEach(([g,n,ok],o)=>{put('ev:newyear:att:p'+o,{g,n,ok,x:0,o});put('ev:common:fee:p'+o,{g,n,ok,x:0,o})});
 put('ev:common:ask:a1',{t:'마감 날짜 글자가 더 컸으면 좋겠습니다',w:'할 일',by:'김영희',at:'2026-12-27T03:00:00Z',st:'',re:'',x:0,o:1});
