@@ -280,3 +280,11 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .yr{--dr:56px}.mon,.ev .tr{margin-right:var(--dr)}.tr{border-right:0}.tr::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--dr)*-1);width:1px;background:var(--line)}.mon i{font-style:normal}
 @media(max-width:900px){.yr{--dr:68px}.mon i:not(.j){display:none}}@media(max-width:720px){.yr{--dr:74px}}
 .cd .rcb{background:var(--soft);margin-top:4px}.cd .rcb .two{width:100%}.cd .rcb>b{color:var(--ys)}
+/* 세로 휴대폰의 연간 달력: 왼쪽 행사 칸은 고정, 달력은 옆으로 민다 */
+@media(max-width:720px){.yr{--l:min(41vw,190px);grid-template-columns:var(--l) 686px;gap:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.yr::-webkit-scrollbar{display:none}
+.yr .h0{display:block;grid-column:1;order:0;height:100%}.yr .mon{grid-column:2;padding:4px 0}
+.yr .h0,.ev .nm,.ev .pr{position:sticky;left:0;z-index:2;background:var(--bg);align-self:stretch;border-right:1px solid var(--line)}
+.ev .nm{grid-column:1;padding:14px 8px 0 0}.ev .pr{grid-column:1;padding:6px 8px 14px 0;text-align:left;font-size:14px}
+.ev .tr{grid-column:2;grid-row:span 2;height:auto;min-height:0;margin-bottom:0;align-self:stretch}.yr hr{position:relative;z-index:3}
+.yr .h0::after{content:"달력 옆으로 밀기 →";display:block;padding-top:5px;font-size:13px;color:var(--ys);font-weight:600}.yr .mon span{padding-left:4px}
+.ev .nm{padding-top:12px}.ev .pr{padding:4px 8px 12px 0}.ev .pr span{display:inline-block;margin-left:6px}.ev .pr .pb{width:auto;margin:5px 0 3px}.ev .pr .pb~span,.ev .pr span:first-child{display:block;margin-left:0}}
