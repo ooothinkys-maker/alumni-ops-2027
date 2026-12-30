@@ -141,7 +141,8 @@ input,textarea,select:not(.lv){color:var(--ink)}::placeholder{color:light-dark(#
 @media(min-width:721px){.ed{max-width:760px}.addev{width:auto}#newm{max-width:320px}}
 /* 누르는 곳은 44px */
 .bk{display:inline-flex;align-items:center;min-height:44px;color:var(--sub)}.nh button{min-height:44px;min-width:44px;text-align:center}.ln{justify-content:center}
-@media(pointer:coarse){.lv{min-height:44px;height:44px}.ti,.nc{min-height:44px}}
+/* 할 일 제목을 누르는 자리와 중요도 칸이 겹치지 않게 (손가락으로 누르는 기기) */
+@media(pointer:coarse){.lv{min-height:44px;height:44px;margin-top:12px}.ti,.nc{min-height:44px}}
 /* 고른 것은 남색, 하는 일은 검정 */
 .tabs .on,.chips .on{background:#003876;color:#fff}
 /* 키보드로 고른 자리 */
@@ -254,7 +255,7 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 @media(max-width:720px){.etc .cat>h2{margin-inline:-8px}}
 /* 두 사람만 보는 메시지 */
 #dms{margin:20px -12px 24px;padding:16px;background:var(--soft);border-radius:12px}#dms h2{margin:0;font-size:19px}#dms>.btn{margin-top:14px}.tel>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center;justify-items:start}.tel .tl{grid-column:1/-1}.tel .btn{flex:none}
-.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;min-height:56px;padding:10px 0;text-align:left;align-items:center;border-bottom:1px solid var(--line)}.dr .sub{font-size:13px}.dp{grid-column:1/-1;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;min-height:56px;padding:10px 0;text-align:left;align-items:center;border-bottom:1px solid var(--line)}.dmr .sub{font-size:13px}.dp{grid-column:1/-1;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dm{padding:0;border-radius:14px;width:min(480px,calc(100vw - 24px))}#dm.pop{padding:22px 20px;max-height:calc(100dvh - 48px);overflow:auto}#dm h2{margin:0;font-size:21px;outline:0}.dq{padding:12px 0 16px;border-bottom:1px solid var(--line);margin-bottom:16px}.dq .db{margin:8px 0;max-width:100%}.dq .btn{margin-top:6px}
 #dm.talk[open]{display:flex;flex-direction:column;height:min(720px,var(--vh,100dvh));max-height:none}.dh{display:flex;align-items:center;flex:none;background:light-dark(#003876,#1d4f8c);color:#fff}.dh button{width:52px;height:56px;display:grid;place-items:center}.dh button::before{content:"";width:11px;height:11px;border:solid #fff;border-width:0 0 2.5px 2.5px;rotate:45deg;margin-left:5px}#dm .dh h2{font-size:19px;color:#fff}.dh button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 #dml{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;outline-offset:-3px}.dl{flex:1;overflow-y:auto;padding:4px 16px 16px}.dc{text-align:center;padding:6px 0 14px;font-size:14px}.dg{margin-bottom:12px}.dg .sub{margin:3px 4px 0;font-size:13px}.dg button{min-height:32px;padding:0 6px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}.me1{text-align:right}
@@ -296,10 +297,14 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 body:has(nav[hidden]) header{display:none}header{background:var(--bg)}header .wrap{padding-block:0}#brand{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0;border:0;background:none;color:var(--ys);font:inherit;font-size:24px;font-weight:800;letter-spacing:-.02em;cursor:pointer}#brand svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#brand.go svg{animation:sp .8s linear infinite}@keyframes sp{to{rotate:360deg}}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:720px){#brand{font-size:21px;min-height:52px}header .wrap{border-bottom:1px solid var(--line)}}
 /* 자료 모음 */
-.dr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.dk{padding:3px 0;border-radius:6px;background:var(--soft);color:var(--ys);font-size:13px;font-weight:700;text-align:center}.dn b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.4}.dn .sub{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}@media(hover:hover){.dr:hover b{text-decoration:underline}}
+.dlr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.dk{padding:3px 0;border-radius:6px;background:var(--soft);color:var(--ys);font-size:13px;font-weight:700;text-align:center}.dn b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.4}.dn .sub{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}@media(hover:hover){.dlr:hover b{text-decoration:underline}}
 .ds{border-top:1px solid var(--line)}.ds>button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds>button b{font-weight:600}.ds>button::after{content:"";margin-left:auto;margin-right:6px;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;rotate:45deg}.ds:not(.shut)>button::after{rotate:225deg}.ds>div{padding:0 0 12px 14px}.ds .ds>button{min-height:48px}
 .dnw{margin:24px 0 8px}.dnw h2{margin-bottom:8px}.dsg{margin-top:20px}.dfl{margin-bottom:4px}.dfn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.dfn .btn{flex:none}.dmo{width:100%;margin-top:12px}#fqn{flex-wrap:wrap}#fqn>span{flex:1}#fqn>.ln{width:100%}#fqn>[hidden]{display:none}.cat.ac:not(.shut) .ds:first-of-type{border-top:0}
 @media(max-width:720px){nav a,nav a.on{margin-inline:1px;font-size:12px;letter-spacing:-.05em}}@media(max-width:380px){nav a,nav a.on{font-size:11px}}
 /* 공유 소식: 누를 수 있다는 표시와, 두 줄 넘는 메시지 펼치기 */
 a.fi{position:relative;padding-right:28px}a.fi::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--sub);border-width:2px 2px 0 0;rotate:45deg}.fi .fd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.fqs .fi .fd{display:block}
 .mx{display:block;width:100%;min-height:44px;padding:0 0 4px;border:0;background:none;color:var(--ys);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}.mx .nb{margin-bottom:4px;font-weight:400}.nwc .nb.al{display:block;overflow:visible}
+/* 날짜 칸: 아이폰은 날짜 칸을 자기 방식으로 그려 옆 칸을 덮고 높이도 달라진다. 다른 칸과 같은 모양으로 맞춘다 */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;min-width:0;max-width:100%;height:44px;padding-block:9px;line-height:24px;text-align:left}input[type=date]::-webkit-date-and-time-value{min-height:24px;margin:0;text-align:left}
+.dr>input,.row>input{height:44px}
+@media(max-width:720px){.dr{grid-template-columns:64px minmax(0,1fr)}}
