@@ -288,3 +288,7 @@ nav a[href="#todo"],nav a[href="#team"]{position:relative}#newn,#dmn{font-style:
 .ev .tr{grid-column:2;grid-row:span 2;height:auto;min-height:0;margin-bottom:0;align-self:stretch}.yr hr{position:relative;z-index:3}
 .yr .h0::after{content:"달력 옆으로 밀기 →";display:block;padding-top:5px;font-size:13px;color:var(--ys);font-weight:600}.yr .mon span{padding-left:4px}
 .ev .nm{padding-top:12px}.ev .pr{padding:4px 8px 12px 0}.ev .pr span{display:inline-block;margin-left:6px}.ev .pr .pb{width:auto;margin:5px 0 3px}.ev .pr .pb~span,.ev .pr span:first-child{display:block;margin-left:0}}
+/* 키워드로 찾기: 할 일 맨 위. 찾는 동안에는 결과만 보인다 */
+.fq{margin-top:16px}#fqn[hidden]{display:none}#fqn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}#fqn .btn{flex:none}
+.fq-on #news,.fq-on .seg,.fq-on .chips,.fq-on .mo,.fq-on .mb,.fq-on .gal,.fq-on .addev,.fq-on .evo,.fq-on .non{display:none!important}
+.fqs{margin-top:24px}.fqs h3{margin-bottom:4px}.fqs .fd{white-space:normal;color:inherit;font-size:15px;margin-top:2px}.fqs mark{background:light-dark(#dbe7f5,#1f4470);color:inherit;border-radius:3px;padding:0 1px}.fq input{margin-top:6px}
