@@ -351,4 +351,4 @@ $('#dclose').onclick=()=>$('#dlg').close();$('#dcopy').onclick=async()=>{const t
 /* 화면을 켜 둔 채 날이 바뀌면 남은 날과 「현재」 날짜를 새로 그린다 */
 const newDay=()=>{const n=iso(new Date());if(n!==today&&me&&!typing()){today=n;draw()}};setInterval(newDay,6e4);document.addEventListener('visibilitychange',newDay);
 /* 맨 위 큰 제목: 새로 고침하면서 연간 계획으로. 쓰던 것이 저장된 뒤에 한다 */
-$('#brand').addEventListener('click',async()=>{commit();const b=$('#brand');b.classList.add('go');for(let i=0;i<40&&(queue.length||sending.length);i++)await new Promise(r=>setTimeout(r,150));b.classList.remove('go');if(queue.length||sending.length)return say('아직 저장하는 중입니다. 잠시 뒤에 다시 눌러 주세요');history.replaceState(null,'',location.pathname+location.search+'#year');location.reload()});
+$('#brand').addEventListener('click',async()=>{commit();const b=$('#brand');b.classList.add('go');for(let i=0;i<40&&(queue.length||sending.length);i++)await new Promise(r=>setTimeout(r,150));b.classList.remove('go');if(queue.length||sending.length)return say('아직 저장하는 중입니다. 잠시 뒤에 다시 눌러 주세요');location.reload()});
