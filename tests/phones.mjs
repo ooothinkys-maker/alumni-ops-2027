@@ -9,7 +9,7 @@ if(Math.min(A.right,Z.right)-Math.max(A.left,Z.left)>2&&Math.min(A.bottom,Z.bott
 if(/INPUT|SELECT/.test(a.tagName)&&/INPUT|SELECT/.test(z.tagName)&&a.type!=='checkbox'&&Math.abs(A.top-Z.top)<12&&Math.abs(A.height-Z.height)>1.5)out.push('높이 다름: '+nm(a)+' / '+nm(z))}
 for(const[x,r]of F){if(/INPUT|SELECT/.test(x.tagName)&&r.right>R(x.parentElement).right+1.5)out.push('칸 밖으로 나감: '+nm(x));if(x.tagName==='BUTTON'&&x.scrollWidth>x.clientWidth+2)out.push('글 잘림: '+nm(x));
 /* 아이폰은 날짜 칸을 자기 방식으로 그려 옆 칸을 덮는다. 우리 모양을 쓰는지 본다 */if(x.type==='date'&&getComputedStyle(x).appearance!=='none')out.push('날짜 칸이 휴대폰 기본 모양임')}
-if(document.documentElement.scrollWidth>innerWidth)out.push('화면이 옆으로 넘침');return[...new Set(out)]};
+for(const x of box.querySelectorAll('.sum b'))if(vis(x)&&R(x).height>parseFloat(getComputedStyle(x).fontSize)*2.2)out.push('금액이 두 줄로 나뉨: '+nm(x));if(document.documentElement.scrollWidth>innerWidth)out.push('화면이 옆으로 넘침');return[...new Set(out)]};
 const run=async(b,n,dv)=>{const p=await(await b.newContext({...dv})).newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>add('오류: '+e.message.slice(0,120),n));
 const chk=async w=>{for(const l of await p.evaluate(look))add(w+' '+l,n)},go=async h=>{await p.evaluate(v=>{location.hash=v},h);await p.waitForTimeout(90)},wait=()=>p.waitForTimeout(60);
 await p.goto(U+'?as=admin');await p.waitForSelector('nav:not([hidden])');await p.evaluate(()=>document.querySelector('#nag').close());
