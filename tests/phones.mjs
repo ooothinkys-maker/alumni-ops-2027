@@ -13,7 +13,7 @@ for(const x of box.querySelectorAll('.sum b'))if(vis(x)&&R(x).height>parseFloat(
 const run=async(b,n,dv)=>{const p=await(await b.newContext({...dv})).newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>add('오류: '+e.message.slice(0,120),n));
 const chk=async w=>{for(const l of await p.evaluate(look))add(w+' '+l,n)},go=async h=>{await p.evaluate(v=>{location.hash=v},h);await p.waitForTimeout(90)},wait=()=>p.waitForTimeout(60);
 await p.goto(U+'?as=admin');await p.waitForSelector('nav:not([hidden])');await p.evaluate(()=>document.querySelector('#nag').close());
-for(const m of['year','team','ask','docs']){await go(m);await p.evaluate(()=>{for(const x of['c1','c2','c3','b1','b2','b3','b4','b5','cond'])gO.add(x);draw()});if(m==='docs')await p.click('[data-a=upo]');await wait();await chk(m)}
+for(const m of['year','team','ask','docs']){await go(m);await p.evaluate(()=>{for(const x of['c1','c2','c3','b1','b2','b3','b4','b5','cond','cond14'])gO.add(x);draw()});if(m==='docs')await p.click('[data-a=upo]');await wait();await chk(m)}
 await go('team');await p.locator('[data-a=dm]').first().click();await p.waitForTimeout(200);await chk('메시지');await p.evaluate(()=>document.querySelector('dialog[open]')?.close());
 await go('budget');for(const v of['bud','use','fee']){await p.click(`[data-a=bv][data-v=${v}]`);await wait();if(v!=='bud')await p.locator(v==='use'?'[data-a=exo]':'[data-a=nmt]').first().click();await chk('예산 '+v)}
 await go('todo');await p.locator('[data-a=gall]').first().click();await p.locator('#app [data-a=open]').first().click();await wait();await chk('할 일');
