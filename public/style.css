@@ -313,3 +313,4 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 .up .ut{margin:16px 0 8px;font-weight:600}
 .ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ug .btn{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--bg)}
+.ckb{margin-top:16px}#app .ckb h2{margin:0;font-size:18px;color:var(--ys)}#app .ckb .ckr~h2{margin-top:20px}.ckb h2+.sub{margin-top:4px}.ckr{padding:12px 0;border-top:1px solid var(--line);margin-top:12px;overflow-wrap:anywhere}.ckr+.ckr{margin-top:0}.ckr:last-child{padding-bottom:0}.ckr a{display:block;color:var(--ink)}.ckr .sub{margin-top:4px;line-height:1.5}
