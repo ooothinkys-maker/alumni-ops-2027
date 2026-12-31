@@ -51,10 +51,10 @@ const plc=e=>/^장소 미정/.test(e.place||'')||!e.place?'장소 정하는 중'
 /* 기수 운영진에게 보내는 링크: 행사 일정과 운영진만. 무엇을 보내는지는 서버의 share_val이 정한다 */
 const telA=(n,p)=>`<a class="tl" href="tel:${esc(p.replace(/\D/g,''))}" aria-label="${esc(n)} 전화">${esc(tn(p.replace(/\D/g,'')))}</a>`;
 /* 함께 할 사람 칸: 짧으면 한 줄, 길면 한 줄에 두 명씩 보여 준다. 저장된 글은 직접 고칠 때만 바뀐다 */
-/* 부서 상자의 사람: 이름 밑에 연락처. 「이름(동호회 회장)」처럼 적은 말은 이름 옆에 작게 */
+/* 부서 상자의 사람: 이름 밑에 연락처. 함께 하는 분을 「이름(동호회 회장)」처럼 적으면 「함께」 대신 그 말이 이름 위에 나온다 */
 /* tl: 로그인하지 않는 분(동호회 회장 등)의 번호. 「이름 번호」를 쉼표로 나눠 적는다. 게스트와 공유 링크는 서버가 보내지 않는다 */
 const telX=()=>Object.fromEntries(S.teams.flatMap(t=>[...(t.tl||'').matchAll(/([^\s,\d]+)\s*(01[\d\s.-]{8,12}\d)/g)].map(m=>[m[1],m[2]])));
-const bare=x=>x.replace(/\s*\(.*$/,''),ppl=(l,v)=>`${names2(v).map(x=>{const n=bare(x),r=x.slice(n.length).replace(/^\s*\(|\)\s*$/g,''),p=TEL[n]||telX()[n];return`<div class="pn">${l?`<span class="pl">${l}</span>`:''}<b>${esc(n)}</b>${r?`<span class="sub">${esc(r)}</span>`:''}${p?telA(n,p):''}</div>`}).join('')||`<div class="pn"><span class="pl">${l}</span><b>정하는 중</b></div>`}`;
+const bare=x=>x.replace(/\s*\(.*$/,''),ppl=(l,v)=>`${names2(v).map(x=>{const n=bare(x),r=x.slice(n.length).replace(/^\s*\(|\)\s*$/g,''),p=TEL[n]||telX()[n],h=l==='함께'&&r;return`<div class="pn">${l?`<span class="pl">${h?esc(r):l}</span>`:''}<b>${esc(n)}</b>${r&&!h?`<span class="sub">${esc(r)}</span>`:''}${p?telA(n,p):''}</div>`}).join('')||`<div class="pn"><span class="pl">${l}</span><b>정하는 중</b></div>`}`;
 const pair2=v=>{const N=names2(v);return N.join(', ').length<=18?N.join(', '):N.map((x,i)=>x+(i<N.length-1?i%2?',\n':', ':'')).join('')};
 /* 예산과 운영진의 큰 제목: 접어 두고 누르면 펼친다. 펼친 것은 gO에 함께 기억한다. </section>은 부르는 쪽에서 닫는다 */
 const acH=(k,n,s,c='',id=k)=>`<section class="ac ${c}${gO.has(k)?'':' shut'}" id="${id}"><h2><button data-a="ac" data-v="${k}" aria-expanded="${gO.has(k)}"><span>${n}</span><span class="as2">${s}</span></button></h2>`;
